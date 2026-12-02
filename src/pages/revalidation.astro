@@ -1,12 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ContextAlert from '../components/ContextAlert.astro';
 import Markdown from '../components/Markdown.astro';
-import { cacheHeaders, randomInt } from '../utils';
+import { cacheDemoTags, cacheHeaders, demoMutationsDisabled, randomInt } from '../utils';
 
 export const prerender = false;
 
-const tags = ['/revalidation', 'cats-related', 'all-pets-related'];
+const tags = cacheDemoTags;
 const headers = cacheHeaders(365, tags);
 
 Object.entries(headers).map(([k, v]) => {
@@ -28,7 +27,7 @@ pieces of content (pages, JSON responses, or whatnot) based on the tags associat
 In real-world applications, you may want to use [stale-while-revalidate](https://docs.netlify.com/platform/caching/#stale-while-revalidate-directive) as well, so that end-users don't experience 
 a performance hit as pages are being rebuilt.
 
-Use the button below to invlidate a random tag out of this page's tags, then refresh the page.
+${demoMutationsDisabled ? 'Cache purge controls are available in the local demo.' : 'Use the button below to invalidate a demo tag, then refresh the page.'}
 `;
 
 const exampleTag = tags[randomInt(0, tags.length - 1)];
@@ -38,26 +37,20 @@ const exampleTag = tags[randomInt(0, tags.length - 1)];
     <h1 class="mb-10">Revalidating Server Content</h1>
     <Markdown content={explainer} class="mb-10" />
     <div class="flex flex-wrap gap-4">
-        <button class="revalidate-button btn" data-tag={exampleTag}>Invalidate tag: {exampleTag}</button>
+        {!demoMutationsDisabled && <button class="revalidate-button btn" data-tag={exampleTag}>Invalidate tag: {exampleTag}</button>}
         <button class="btn" onclick="location.reload()">Reload page</button>
     </div>
 </Layout>
 
 <script>
-    function revalidate(tag: string) {
-        fetch('/api/revalidate', {
+    const revalidateButton = document.querySelector<HTMLButtonElement>('button.revalidate-button');
+    revalidateButton?.addEventListener('click', async () => {
+        const tag = revalidateButton.dataset.tag;
+        const response = await fetch('/api/revalidate', {
             method: 'POST',
             body: JSON.stringify({ tags: [tag] }),
-            headers: {
-                'Content-Type': 'application/json'
-            }
+            headers: { 'Content-Type': 'application/json' }
         });
-        alert(`Invalidated tag: ${tag}`);
-    }
-
-    const revalidateButton = document.querySelectorAll('button.revalidate-button')[0];
-    revalidateButton.addEventListener('click', (e) => {
-        const tag = (e.target as HTMLButtonElement).getAttribute('data-tag');
-        revalidate(tag);
+        alert(response.ok ? `Invalidated tag: ${tag}` : 'The cache purge did not complete.');
     });
 </script>

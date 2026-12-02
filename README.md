@@ -21,11 +21,13 @@ All commands are run from the root of the project, from a terminal:
 
 [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/netlify-templates/astro-platform-starter)
 
+Blob uploads and cache purge controls are available in the local development demo. Deployed builds keep them disabled and continue serving the read-only examples.
+
 ## Developing Locally
 
 | Prerequisites                                                                |
 | :--------------------------------------------------------------------------- |
-| [Node.js](https://nodejs.org/) v22.23.4+.                                      |
+| [Node.js](https://nodejs.org/) v22.23.5+.                                      |
 | (optional) [nvm](https://github.com/nvm-sh/nvm) for Node version management. |
 
 1. Clone this repository, then run `npm install` in its root directory.

@@ -54,4 +54,10 @@ export function cacheHeaders(maxAgeDays = 365, cacheTags?: string[]): Record<str
     return headers;
 }
 
-export const uploadDisabled = import.meta.env.PUBLIC_DISABLE_UPLOADS?.toLowerCase() === 'true';
+export const cacheDemoTags = ['demo:revalidation', 'demo:cats-related', 'demo:all-pets-related'];
+export const demoMutationsDisabled = !import.meta.env.DEV;
+export const uploadDisabled = demoMutationsDisabled || import.meta.env.PUBLIC_DISABLE_UPLOADS?.toLowerCase() === 'true';
+
+export function isSameOriginDemoRequest(request: Request) {
+    return !demoMutationsDisabled && request.headers.get('origin') === new URL(request.url).origin;
+}
