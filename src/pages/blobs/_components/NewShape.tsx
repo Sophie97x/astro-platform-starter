@@ -25,6 +25,10 @@ export default function NewShape(props: Props) {
             body: JSON.stringify(blobData.parameters)
         });
         const data = await response.json();
+        if (!response.ok) {
+            console.error(data.error);
+            return;
+        }
         if (data.message) {
             console.log(data.message);
         }
