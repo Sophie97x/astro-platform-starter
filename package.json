@@ -33,7 +33,7 @@
   "devDependencies": {
     "@types/blobshape": "^1.0.3",
     "@types/node": "^20.12.7",
-    "vite": "6.4.6"
+    "vite": "8.4.0"
   },
   "overrides": {
     "@netlify/vite-plugin": { "vite": "6.4.6" },
